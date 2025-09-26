@@ -27,7 +27,7 @@
     </div> -->
     <!-- [ Pre-loader ] End -->
     <!-- [ Sidebar Menu ] start -->
-    <nav class="pc-sidebar" style="overflow-y:scroll">
+    <nav class="pc-sidebar">
       <div class="navbar-wrapper">
         <div class="m-header flex items-center py-4 px-6 h-header-height">
           <a href="index.php" class="b-brand flex items-center gap-3">
@@ -47,7 +47,7 @@
               <a href="#!" class="pc-link">
                 <span class="pc-micon">
                   <i data-feather="home"></i>
-                </span>
+                </span>s
                 <span class="pc-mtext" data-i18n="Dashboard">Dashboard</span>
                 <span class="pc-arrow">
                   <i class="ti ti-chevron-right"></i>
@@ -69,6 +69,22 @@
               </a>
             </li>
             <li class="pc-item">
+              <a href="payments.php" class="pc-link">
+                <span class="pc-micon">
+                  <!-- Naira Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" 
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                    class="feather feather-naira">
+                  <path d="M6 20V4L18 20V4"></path>
+                  <line x1="6" y1="10" x2="18" y2="10"></line>
+                  <line x1="6" y1="14" x2="18" y2="14"></line>
+                </svg>                 
+                </span>
+                <span class="pc-mtext" data-i18n="Payments">Payments</span>
+              </a>
+            </li>
+            <li class="pc-item">
               <a href="calendar.php" class="pc-link" target="_blank">
                 <span class="pc-micon">
                   <i data-feather="calendar"></i>
@@ -87,55 +103,13 @@
             <li class="pc-item pc-hasmenu">
               <a href="#!" class="pc-link">
                 <span class="pc-micon">
-                  <i data-feather="users"></i>
-                </span>
-                <span class="pc-mtext" data-i18n="Students">Students</span>
-              </a>
-              <ul class="pc-submenu">
-                <li>
-                  <a class="pc-link" href="students_overview.php">Students Overview</a>
-                </li>
-                <li>
-                  <a class="pc-link" href="add_students.php">Add Students</a>
-                </li>
-              </ul>
-            </li>
-            <li class="pc-item pc-hasmenu">
-              <a href="#!" class="pc-link">
-                <span class="pc-micon">
                   <i data-feather="book-open"></i>
                 </span>
                 <span class="pc-mtext" data-i18n="Subjects">Subjects</span>
               </a>
               <ul class="pc-submenu">
                 <li>
-                  <a class="pc-link" href="subjects_overview.php">Subjects Overview</a>
-                </li>
-                <li>
-                  <a class="pc-link" href="add_subjects.php">Add Subjects</a>
-                </li>
-              </ul>
-            </li>
-            <li class="pc-item pc-hasmenu">
-              <a href="#!" class="pc-link">
-                <span class="pc-micon">
-                  <i data-feather="check-circle"></i>
-                </span>
-                <span class="pc-mtext" data-i18n="Attendance">Attendance</span>
-              </a>
-              <ul class="pc-submenu">
-                <li>
-                  <a class="pc-link" href="take_attendance.php">Take Attendance</a>
-                </li>
-                <li>
-                  <a class="pc-link" href="view_attendance.php">View Attendance</a>
-                </li>
-
-                <li>
-                  <a class="pc-link" href="update_attendance.php">Update Attendance</a>
-                </li>
-                <li>
-                  <a class="pc-link" href="attendance_report.php">View Report</a>
+                  <a class="pc-link" href="subjects_overview.php">My Subjects</a>
                 </li>
               </ul>
             </li>
@@ -147,29 +121,10 @@
                 <span class="pc-mtext" data-i18n="Results">Results</span>
               </a>
               <ul class="pc-submenu">
-                <li>
-                  <a class="pc-link" href="add_results.php">Download Results Template</a>
-                </li>
-
-                <li>
-                  <a class="pc-link" href="upload_results.php">Upload Results</a>
-                </li>
-                <li>
-                  <a class="pc-link" href="view_results.php">View Results</a>
-                </li>
-                <li>
-                  <a class="pc-link" href="broad_sheet.php">View Broad Sheet</a>
+                  <a class="pc-link" href="view_results.php">My Results</a>
                 </li>
               </ul>
             </li>
-             <!-- <li class="pc-item">
-              <a href="messages.php" class="pc-link">
-                <span class="pc-micon">
-                  <i data-feather="mail"></i>
-                </span>
-                <span class="pc-mtext" data-i18n="Messages">Messages</span>
-              </a>
-            </li> -->
              <li class="pc-item pc-hasmenu">
               <a href="#!" class="pc-link">
                 <span class="pc-micon">
@@ -179,22 +134,10 @@
               </a>
               <ul class="pc-submenu">
                 <li>
-                  <a class="pc-link" href="resources.php">Add Resources</a>
-                </li>
-                <li>
-                  <a class="pc-link" href="view_resources.php">View Resources</a>
+                  <a class="pc-link" href="view_resources.php">My Resources</a>
                 </li>
               </ul>
             </li>
-             
-            <!-- <li class="pc-item">
-              <a href="medical_form.php" class="pc-link">
-                <span class="pc-micon">
-                  <i data-feather="file-plus"></i>
-                </span>
-                <span class="pc-mtext" data-i18n="My Medical Form">My Medical Form</span>
-              </a>
-            </li> -->
             <li class="pc-item">
               <a href="profile.php" class="pc-link">
                 <span class="pc-micon">
@@ -307,7 +250,7 @@
                     <div class="grow ms-3">
                       <h6 class="mb-1 text-white"></h6>
                       <span class="text-white">
-                        <h6 class="mb-1 text-white">Staff ID: <?= htmlspecialchars($user['staff_id']) ?></h6>
+                        <h6 class="mb-1 text-white">Staff ID: </h6>
                         <h6 class="mb-1 text-white">Campus: Abraka, Campus 1</h6>
                       </span>
                     </div>

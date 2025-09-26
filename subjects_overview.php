@@ -1,11 +1,11 @@
 <?php 
 session_start();
-include('assets/inc/header.php');
-
-if (!isset($_SESSION["staff_id"])) {
+if (!isset($_SESSION["student_id"])) {
     header("Location: login/login.php");
     exit;
 }
+
+include('assets/inc/header.php');
 ?>
 <h3>Subjects Overview</h3>
 <link rel="stylesheet" href="pagination.css">
@@ -24,9 +24,9 @@ if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
 
 $result = $conn->query($query);
 
-if ($result->num_rows == 0) {
-    echo "<p class='text-danger'>No subject found for '<strong>" . htmlspecialchars($search) . "</strong>'</p>";
-}
+// if ($result->num_rows == 0) {
+//     echo "<p class='text-danger'>No subject found for '<strong>" . htmlspecialchars($search) . "</strong>'</p>";
+// }
 ?>
 
 <?php
@@ -43,7 +43,7 @@ $search = '';
 $where = '';
 if (isset($_GET['search']) && !empty(trim($_GET['search']))) {
     $search = $conn->real_escape_string($_GET['search']);
-    $where  = "WHERE name LIKE '%$search%'";
+    $where  = "WHERE subject_name LIKE '%$search%' OR code LIKE '%$search%'";
 }
 
 // Count total records (for pagination)
@@ -59,7 +59,6 @@ $result = $conn->query($query);
 if ($result->num_rows == 0 && !empty($search)) {
     echo "<p class='text-danger'>No record found for '<strong>" . htmlspecialchars($search) . "</strong>'</p>";
 }
-
 ?>
 
 
@@ -84,8 +83,6 @@ if ($result->num_rows == 0 && !empty($search)) {
             <th>ID</th>
             <th>Subject Name</th>
             <th>Code</th>
-            <th>Class</th>
-            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -98,11 +95,7 @@ if ($result->num_rows == 0 && !empty($search)) {
         <td>{$i}</td>
         <td>{$row['subject_name']}</td>
         <td>{$row['code']}</td>
-        <td>{$row['class']}</td>
-        <td>
-          <a href='edit_subject.php?id={$row['id']}' class='btn btn-sm btn-outline-warning'>Edit</a>
-        </td>
-      </tr>";
+        </tr>";
         $i++;
         }
     } else {
@@ -111,6 +104,8 @@ if ($result->num_rows == 0 && !empty($search)) {
     ?>
         </tbody>
       </table>
+            <button class="btn btn-success mt-4 mb-4" onclick="exportToExcel('my-table-2', 'Subjects Overview')">Export to Excel</button>
+
       
       <!-- Pagination -->
       <nav class="mt-3">
@@ -136,7 +131,6 @@ if ($result->num_rows == 0 && !empty($search)) {
       </nav>
     </div>
   </div>
-      <button class="btn btn-success mb-4" onclick="exportToExcel('my-table-2', 'Subjects Overview')">Export to Excel</button>
 </div>
 
 

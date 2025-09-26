@@ -1,0 +1,215 @@
+/* Page sizing for print */
+@page {
+  size: A4 portrait;
+  margin: 18mm;
+}
+
+.main { display: flex; gap: 12px; align-items: flex-start; }
+.scores { flex: 1 1 auto; min-width: 0; }   /* allow .scores to shrink inside flex */
+.panel  { flex: 0 0 320px; }                /* fixed width right column */
+.table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  color: #111;
+}
+
+/* Make sure `.table-responsive` is allowed to scroll */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Primary table rules - don't force nowrap, allow wrapping on small screens */
+.results {
+  table-layout: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+/* Remove !important and allow wrapping; use normal padding */
+.results th,
+.results td {
+  padding: 6px 8px;
+  white-space: normal; /* allow wrap */
+  vertical-align: middle;
+  text-align: center;
+  border: 1px solid #222;
+}
+
+/* Subject column left aligned and slightly wider */
+.results th.subject,
+.results td.subject {
+  text-align: left;
+  padding-left: 8px;
+  white-space: normal;
+}
+
+/* Make remarks wrap nicely */
+.remarks-col {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* sheet container: allow full width at small screens but keep a reasonable max on large screens */
+.sheet {
+  width: 100%;
+  max-width: 1200px; /* increased so table has room on large displays; adjust if needed */
+  margin: 0 auto;
+  padding: 12px; /* optional - prevents touching edges */
+}
+
+/* Letterhead */
+.letterhead {
+  text-align: center;
+  margin-bottom: 6px;
+}
+.letterhead img {
+  height: 85px;
+  display: block;
+  margin: 0 auto 6px;
+}
+.school-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.school-sub {
+  margin: 0;
+  font-size: 12px;
+}
+.report-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 8px 0 14px;
+}
+
+/* Student meta grid */
+.meta {
+  width: 100%;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.meta-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.meta-row .label {
+  min-width: 120px;
+  font-weight: 600;
+}
+.meta-row .value {
+  flex: 1;
+  border-bottom: 1px dashed #444;
+  padding: 2px 6px;
+}
+
+/* Layout main area: left scores + right panel */
+.main {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+/* Left (scores) table: allow it to grow and show scroller if needed */
+.scores {
+  flex: 1 1 auto;
+  min-width: 0; /* important so flex children can shrink properly */
+}
+
+/* table styling (kept here for compatibility) */
+table.results {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+/* Right panel: skills & behaviour */
+.panel {
+  width: 320px;
+  flex: 0 0 320px;
+}
+
+/* make panel boxes */
+.panel .box {
+  border: 1px solid #222;
+  padding: 6px;
+  margin-bottom: 8px;
+}
+.panel h4 {
+  margin: 4px 0 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Ratings table */
+.ratings {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.ratings td,
+.ratings th {
+  border: 1px solid #222;
+  padding: 4px;
+  text-align: left;
+}
+
+/* Bottom area */
+.bottom {
+  margin-top: 10px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bottom .left {
+  flex: 1;
+}
+.bottom .right {
+  width: 280px;
+}
+
+/* Summary & signature lines */
+.summary {
+  min-height: 60px;
+  border-bottom: 1px solid #444;
+  margin-bottom: 8px;
+  padding: 6px;
+}
+.foot-line {
+  border-top: 1px solid #444;
+  margin-top: 4px;
+  padding-top: 6px;
+}
+
+/* Responsive tweaks: stack the panel under scores on small screens */
+@media (max-width: 992px) {
+  .main {
+    flex-direction: column;
+  }
+  .panel {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+  /* hide some less-important columns on very small screens using utility classes in markup or via CSS */
+  /* Example: hide per-term columns when necessary:
+     .results th.col-term, .results td.col-term { display: none; } */
+}
+
+/* print-friendly tweaks */
+@media print {
+  body {
+    margin: 0;
+  }
+  .sheet {
+    max-width: 100%;
+  }
+  .panel {
+    page-break-inside: avoid;
+  }
+}

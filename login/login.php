@@ -13,18 +13,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (empty($login_input) || empty($password)) {
         $error_msg = "Both fields are required!";
     } else {
-        $stmt = $conn->prepare("SELECT id, user_id, email, staff_id, password_hash FROM teacher_register WHERE staff_id = ? OR email = ?");
-        $stmt->bind_param("ss", $login_input, $login_input);
+        $stmt = $conn->prepare("SELECT id, student_id, name, class_id, password FROM jss2_students_records WHERE student_id = ?");
+        $stmt->bind_param("s", $login_input);
         $stmt->execute();
         $stmt->store_result();
 
         if ($stmt->num_rows === 1) {
-            $stmt->bind_result($id, $user_id, $db_email, $db_staff_id, $db_password_hash);
+            $stmt->bind_result($id, $student_id, $name, $class_id, $password_hash);
             $stmt->fetch();
 
-            if (password_verify($password, $db_password_hash)) {
-                $_SESSION["user_id"] = $user_id;
-                $_SESSION["staff_id"] = $db_staff_id;
+            if (password_verify($password, $password_hash)) {
+                $_SESSION["student_id"] = $student_id;
+                $_SESSION["name"] = $name;
+                $_SESSION["class_id"] = $class_id;
                 $success_msg = "Login successful! Redirecting...";
                 header("refresh:2;url=../index.php");
             } else {
@@ -78,12 +79,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <div class="login-right-wrap">
 <img class="img-fluid" src="assets/img/delsulogo.jpg" alt="Logo">
 <h1>Welcome to Delsu Staff School</h1>
-<!-- <p class="account-subtitle">Need an account? <a href="register.php">Sign Up</a></p> -->
-<h2>Sign in</h2>
+<h2>Sign in as a Student</h2>
 
 <form action="login.php" method="post">
 <div class="form-group">
-    <label>Email or Staff ID <span class="login-danger">*</span></label>
+    <label>Student ID<span class="login-danger">*</span></label>
     <input class="form-control" type="text" name="login_input" required>
     <span class="profile-views"><i class="fas fa-user-circle"></i></span>
 </div>
@@ -135,3 +135,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <script src="assets/js/script.js"></script>
 </body>
 </html>
+
+<?php
+// echo password_hash("Abdul", PASSWORD_DEFAULT);
+?>
