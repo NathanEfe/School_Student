@@ -3,7 +3,6 @@ include 'db_connect.php';
 error_reporting(0);
 session_start();
 
-// Example: student logs in and we store their ID in session
 $student_id = $_SESSION['student_id'] ?? '';
 
 if (!empty($student_id)) {

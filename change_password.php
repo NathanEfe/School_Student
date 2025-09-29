@@ -1,7 +1,7 @@
 <?php
 error_reporting(0);
 session_start();
-if (!isset($_SESSION["staff_id"])) {
+if (!isset($_SESSION["student_id"])) {
     header("Location: login/login.php");
     exit;
 }
@@ -10,7 +10,7 @@ include('db_connect.php');
 $message = "";
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $staff_id = $_SESSION['staff_id'];
+    $student_id = $_SESSION['student_id'];
     $current_password = trim($_POST['current_password']);
     $new_password = trim($_POST['new_password']);
     $confirm_password = trim($_POST['confirm_password']);
@@ -20,9 +20,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } elseif ($new_password !== $confirm_password) {
         $message = "<div class='alert alert-danger'>New passwords do not match.</div>";
     } else {
-        $sql = "SELECT password_hash FROM teacher_register WHERE staff_id = ?";
+        $sql = "SELECT password FROM jss2_students_records WHERE student_id = ?";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("s", $staff_id);
+        $stmt->bind_param("s", $student_id);
         $stmt->execute();
         $stmt->store_result();
 
@@ -33,9 +33,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if (password_verify($current_password, $hashed_password)) {
                 $new_hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
 
-                $update_sql = "UPDATE teacher_register SET password_hash = ? WHERE staff_id = ?";
+                $update_sql = "UPDATE jss2_students_records SET password = ? WHERE student_id = ?";
                 $update_stmt = $conn->prepare($update_sql);
-                $update_stmt->bind_param("ss", $new_hashed_password, $staff_id);
+                $update_stmt->bind_param("ss", $new_hashed_password, $student_id);
 
                 if ($update_stmt->execute()) {
                     $message = "<div class='alert alert-success'>Password updated successfully.</div>";

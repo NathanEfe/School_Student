@@ -1,14 +1,16 @@
 <?php  
+// session_start();
+error_reporting(0);
 include(__DIR__ . '/../../db_connect.php');
 
-// $staff_id = $_SESSION['staff_id'];
+$student_id = $_SESSION['student_id'];
 
-// // $stmt = $conn->prepare("SELECT * FROM teachers_register WHERE staff_id = ?");
-// // $stmt->bind_param("s", $staff_id);
-// // $stmt->execute();
-// // $result = $stmt->get_result();
-// // $user = $result->fetch_assoc();
+$stmt = $conn->prepare("SELECT * FROM jss2_students_records WHERE student_id = ?");
+$stmt->bind_param("s", $student_id);
+$stmt->execute();
+$result = $stmt->get_result();
+$user = $result->fetch_assoc();
 
-// // $stmt->close();
-// // $conn->close();
+$stmt->close();
+$conn->close();
 ?>

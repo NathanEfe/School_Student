@@ -74,16 +74,16 @@ $terms    = $conn->query("SELECT DISTINCT term FROM results WHERE student_id='$s
 </div>
 
 <!-- Results Table -->
-<?php if($student_id || $session || $terms): ?>
+<?php if($session || $term): ?>
 <div class="card mt-4">
   <div class="card-header bg-primary text-white">My Results</div>
   <div class="card-body">
     <?php if ($res->num_rows > 0): ?>
         <form action="result_template.php" method="post">
-            <input type="text" name="student_id" value="<?= htmlspecialchars($student_id) ?>">
-            <input type="text" name="session" value="<?= htmlspecialchars($session) ?>">
-            <input type="text" name="term" value="<?= htmlspecialchars($term) ?>">
-            <button type="submit" class="btn btn-success mb-3">View Detailed Result</button>
+            <input type="hidden" name="student_id" value="<?= htmlspecialchars($student_id) ?>">
+            <input type="hidden" name="session" value="<?= htmlspecialchars($session) ?>">
+            <input type="hidden" name="term" value="<?= htmlspecialchars($term) ?>">
+            <button type="submit" class="btn btn-success mb-3">View Result</button>
         </form>
     <?php else: ?>
         <div class="alert alert-warning">No results found.</div>

@@ -85,7 +85,7 @@
               </a>
             </li>
             <li class="pc-item">
-              <a href="calendar.php" class="pc-link" target="_blank">
+              <a href="calendar.php" class="pc-link">
                 <span class="pc-micon">
                   <i data-feather="calendar"></i>
                 </span>
@@ -93,7 +93,7 @@
               </a>
             </li>
             <li class="pc-item">
-              <a href="timetable.php" class="pc-link" target="_blank">
+              <a href="timetable.php" class="pc-link">
                 <span class="pc-micon">
                   <i data-feather="table"></i>
                 </span>
@@ -250,9 +250,10 @@
                     <div class="grow ms-3">
                       <h6 class="mb-1 text-white"></h6>
                       <span class="text-white">
-                        <h6 class="mb-1 text-white">Staff ID: </h6>
+                        <h6 class="mb-1 text-white">Staff ID: <?= htmlspecialchars($user['student_id']) ?></h6>
                         <h6 class="mb-1 text-white">Campus: Abraka, Campus 1</h6>
                       </span>
+
                     </div>
                   </div>
                 </div>

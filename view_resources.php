@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (!isset($_SESSION["staff_id"])) {
+if (!isset($_SESSION["student_id"])) {
     header("Location: login/login.php");
     exit;
 }
@@ -109,7 +109,6 @@ $sessions = $conn->query("SELECT DISTINCT session FROM resources ORDER BY sessio
                 <th>Class</th>
                 <th>Subject</th>
                 <th>Session</th>
-                <th>Uploaded At</th>
               </tr>
             </thead>
             <tbody>
@@ -131,12 +130,10 @@ $sessions = $conn->query("SELECT DISTINCT session FROM resources ORDER BY sessio
                   <td><?= htmlspecialchars($row['class_name'] ?? '-') ?></td>
                   <td><?= htmlspecialchars($row['subject_name'] ?? '-') ?></td>
                   <td><?= htmlspecialchars($row['session']) ?></td>
-                  <td><?= date('d-m-Y h:i A', strtotime($row['created_at'])) ?></td>
                 </tr>
               <?php endwhile; ?>
             </tbody>
           </table>
-        <span class="text-danger fw-bold">To Edit/Delete a Resource, Contact your Administrator</span>
         </div>
       <?php else: ?>
         <div class="alert alert-warning">No resources found for the selected filters.</div>

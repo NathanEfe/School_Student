@@ -213,3 +213,9 @@ table.results {
     page-break-inside: avoid;
   }
 }
+
+@media screen and (max-width:851px) {
+  .meta-row{
+      display: grid;
+  }
+}

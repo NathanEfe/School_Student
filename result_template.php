@@ -372,12 +372,18 @@ $averageTotal = $subjectCount > 0 ? round($grandTotal / $subjectCount, 2) : 0;
   <link rel="stylesheet" href="result_template.css">
 </head>
 <body>
-  <h3 class="mb-4">View Result</h3>
+
+    <h3 class="mb-4">View Result</h3>
+
   <div class="card">
-    <div class="card-header bg-primary text-white">
-      Result for <?= htmlspecialchars($student['name']) ?>, Class: <?= htmlspecialchars($student['class_name']) ?>, <?= htmlspecialchars($session) ?> Session, <?= ($allTermsSelected ? 'All Terms' : htmlspecialchars($term)) ?>
+    <div class="card-header bg-primary text-white p-4">
+      <span>
+      Result for <?= htmlspecialchars($student['name']) ?>, Class: <?= htmlspecialchars($student['class_name']) ?>, <?= htmlspecialchars($session) ?> Session, Term: <?= ($allTermsSelected ? 'All Terms' : htmlspecialchars($term)) ?>
+          <button class="btn btn-success" onclick="PrintResult()">Print Page</button>
+      </span>
     </div>
     <div class="card-body">
+    <div class="table-responsive">
   <div class="sheet">
     <!-- LETTERHEAD -->
     <div class="letterhead">
@@ -422,7 +428,6 @@ $averageTotal = $subjectCount > 0 ? round($grandTotal / $subjectCount, 2) : 0;
 <div class="main">
   <!-- LEFT: scores -->
   <div class="scores">
-    <div class="table-responsive">
       <table class="results table-striped table-bordered table-sm align-middle" aria-label="Results table">
         <thead class="table-light">
           <tr>
@@ -536,7 +541,6 @@ $averageTotal = $subjectCount > 0 ? round($grandTotal / $subjectCount, 2) : 0;
 
 
       </div>
-    </div>
   </div>
 
   <div class="bottom">
@@ -545,8 +549,42 @@ $averageTotal = $subjectCount > 0 ? round($grandTotal / $subjectCount, 2) : 0;
       <div><strong>Average: <?=htmlspecialchars($averageTotal)?></strong></div>
     </div>
   </div>
+  </div>
 </div>
 </body>
 </html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
+<script>
+function PrintResult() {
+    import('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(() => {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF('l', 'pt', 'b4');
+
+        // Force .meta-row to display:flex for PDF
+        const metaRows = document.querySelectorAll('.meta-row');
+        metaRows.forEach(el => {
+            el.dataset.originalDisplay = el.style.display;
+            el.style.display = 'flex';
+        });
+
+        const resultArea = document.querySelector('.sheet');
+        doc.html(resultArea, {
+            callback: function (doc) {
+                // Restore original display after PDF generation
+                metaRows.forEach(el => {
+                    el.style.display = el.dataset.originalDisplay || '';
+                });
+                doc.save('student_result.pdf');
+            },
+            margin: [20, 20, 20, 20],
+            autoPaging: true,
+            x: 10,
+            y: 10,
+            width: 2000,
+        });
+    });
+}
+</script>
 <?php include 'assets/inc/footer.php';?>

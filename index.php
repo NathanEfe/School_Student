@@ -89,14 +89,14 @@ include('assets/inc/header.php');
 
     </div>
     </a>
-    <a href="view_attendance.php">
+    <a href="payments.php">
       <div class="card blue">
 
-      <h2>View Attendance</h2>
+      <h2>View Payments</h2>
 
       <div class="number"></div>
 
-      <div class="desc text-white text-center">View Students Attendance</div>
+      <div class="desc text-white text-center">View Students Payments</div>
 
     </div>
     </a>
@@ -111,7 +111,7 @@ include('assets/inc/header.php');
 
     </div>
     </a>
-    <a href="resources.php">
+    <a href="view_resources.php">
       <div class="card blue">
 
       <h2>View Resources</h2>
