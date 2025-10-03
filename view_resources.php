@@ -48,17 +48,6 @@ $sessions = $conn->query("SELECT DISTINCT session FROM resources ORDER BY sessio
   <div class="card-body">
 <form method="get" class="row mb-3" id="filterForm">
     <div class="col-md-3 mb-4">
-        <label>Class</label>
-        <select name="class_id" id="class_id" class="form-control">
-            <option value="">--Select Class--</option>
-            <?php while ($c = $classes->fetch_assoc()): ?>
-                <option value="<?= $c['class_id'] ?>" <?= ($c['class_id'] == $class_id ? 'selected' : '') ?>>
-                    <?= htmlspecialchars($c['class_name']) ?>
-                </option>
-            <?php endwhile; ?>
-        </select>
-    </div>
-    <div class="col-md-3 mb-4">
         <label>Subject</label>
         <select name="subject_id" class="form-control">
             <option value="">--Select Subject--</option>

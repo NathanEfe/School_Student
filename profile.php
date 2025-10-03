@@ -140,8 +140,14 @@ $conn->close();
       </div>
       <div class="row mb-3">
         <div class="col-md-6">
-          <label for="firstName" class="form-label">Phone Number</label>
+          <label for="firstName" class="form-label">Parents Phone Number</label>
           <input type="text" class="form-control" name="parents_number" id="parents_number" value="<?= htmlspecialchars($user['mobile_number'] ?? '') ?>" readonly>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="email" class="form-label">Parents Email Address</label>
+          <input type="email" class="form-control" name="parents_email" id="parents_email" value="<?= htmlspecialchars($user['email'] ?? '') ?>" readonly>
         </div>
       </div>
     </form>

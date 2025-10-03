@@ -33,7 +33,7 @@ $result = $conn->query($query);
 //Pagination
 
 // Pagination setup
-$limit = 10; // records per page
+$limit = 5; // records per page
 $page  = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 if ($page < 1) $page = 1;
 $offset = ($page - 1) * $limit;

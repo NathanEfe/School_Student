@@ -120,6 +120,7 @@ body {
 .scores {
   flex: 1 1 auto;
   min-width: 0; /* important so flex children can shrink properly */
+  overflow-x: scroll;
 }
 
 /* table styling (kept here for compatibility) */
@@ -131,7 +132,7 @@ table.results {
 
 /* Right panel: skills & behaviour */
 .panel {
-  width: 320px;
+  width: 320px !important;
   flex: 0 0 320px;
 }
 
@@ -193,7 +194,7 @@ table.results {
     flex-direction: column;
   }
   .panel {
-    width: 100%;
+    width: 100% !important;
     flex: 0 0 auto;
   }
   /* hide some less-important columns on very small screens using utility classes in markup or via CSS */
@@ -219,3 +220,4 @@ table.results {
       display: grid;
   }
 }
+

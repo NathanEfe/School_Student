@@ -68,10 +68,9 @@
                 <span class="pc-mtext" data-i18n="Dashboard">Dashboard</span>
               </a>
             </li>
-            <li class="pc-item">
-              <a href="payments.php" class="pc-link">
+            <li class="pc-item pc-hasmenu">
+              <a href="#!" class="pc-link">
                 <span class="pc-micon">
-                  <!-- Naira Icon -->
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" 
                     viewBox="0 0 24 24" fill="none" stroke="currentColor" 
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
@@ -79,10 +78,18 @@
                   <path d="M6 20V4L18 20V4"></path>
                   <line x1="6" y1="10" x2="18" y2="10"></line>
                   <line x1="6" y1="14" x2="18" y2="14"></line>
-                </svg>                 
-                </span>
+                </svg> 
+               </span>
                 <span class="pc-mtext" data-i18n="Payments">Payments</span>
               </a>
+              <ul class="pc-submenu">
+                <li>
+                  <a class="pc-link" href="payments.php">Payments</a>
+                </li>
+                <li>
+                  <a class="pc-link" href="payment_history.php">Payment History</a>
+                </li>
+              </ul>
             </li>
             <li class="pc-item">
               <a href="calendar.php" class="pc-link">
@@ -242,15 +249,13 @@
                 <div class="dropdown-header flex items-center justify-between py-4 px-5 bg-primary-500">
                   <div class="flex mb-1 items-center">
                     <div class="shrink-0">
-                      <!-- <img src="assets/images/user/avatar-2.jpg" alt="user-image" class="w-100 rounded-full"> -->
-                      <!-- <img src="./assets/images/user/avatar-2.jpg" alt="Profile Picture" class="w-100 rounded-full" id="profilePic" width="100" height="100"> -->
                       <?php include ('inc.php');?>
                       <img src="<?= !empty($user['profile_picture']) ? htmlspecialchars($user['profile_picture']) : './assets/images/user/avatar-2.jpg' ?>" alt="Profile Picture" class="w-100 rounded-full" id="profilePic" width="100" height="100">
                     </div>
                     <div class="grow ms-3">
                       <h6 class="mb-1 text-white"></h6>
                       <span class="text-white">
-                        <h6 class="mb-1 text-white">Staff ID: <?= htmlspecialchars($user['student_id']) ?></h6>
+                        <h6 class="mb-1 text-white">Student ID: <?= htmlspecialchars($user['student_id']) ?></h6>
                         <h6 class="mb-1 text-white">Campus: Abraka, Campus 1</h6>
                       </span>
 
@@ -262,7 +267,7 @@
                     <a href="profile.php#settings" class="dropdown-item">
                       <span>
                         <svg class="pc-icon text-muted me-2 inline-block">
-                          <use xlink:href="#custom-setting-outline"></use>
+                          <use xlink:href="#custom-logout-1-outline"></use>
                         </svg>
                         <span>Settings</span>
                       </span>
