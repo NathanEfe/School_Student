@@ -8,7 +8,7 @@ if (!isset($_GET['reference'])) {
 
 $reference = $_GET['reference'];
 
-// Fetch payment by reference
+// Fetch payment
 $stmt = $conn->prepare("SELECT * FROM student_payments WHERE reference = ? LIMIT 1");
 $stmt->bind_param("s", $reference);
 $stmt->execute();
@@ -20,8 +20,8 @@ if ($result->num_rows === 0) {
 
 $payment = $result->fetch_assoc();
 
-
 $student_id = $_SESSION['student_id'];
+
 //fetch students details to add picture
 $stmt2 = $conn->prepare("SELECT * FROM jss2_students_records WHERE student_id = ?");
 $stmt2->bind_param("s", $student_id);
@@ -30,6 +30,40 @@ $result2 = $stmt2->get_result();
 $user = $result2->fetch_assoc();
 $stmt->close();
 $conn->close();
+?>
+
+
+<?php
+//qr code
+require 'vendor/autoload.php';
+use Endroid\QrCode\QrCode;
+use Endroid\QrCode\Writer\PngWriter;
+
+// payment info
+$qrContent = json_encode([
+    'student_id' => $payment['student_id'],
+    'name'       => $user['name'],
+    'item'       => $payment['item'],
+    'reference'  => $payment['reference'],
+    'amount'     => $payment['amount'],
+    'session'    => $payment['session'],
+    'term'       => $payment['term'],
+    'status'     => $payment['status'],
+    'date'       => date("j M, Y h:i A", strtotime($payment['created_at'])),
+]);
+
+//format content
+$qrContent = str_replace(['{', '}', '"'], ['', '', ''], $qrContent);
+$qrContent = preg_replace('/\s+/', ' ', $qrContent);
+$qrContent = trim($qrContent);
+$qrContent = nl2br($qrContent);
+
+$qrCode = new QrCode($qrContent);
+$writer = new PngWriter();
+$qrResult = $writer->write($qrCode);
+
+// Save QR to a temp file or output as data URI
+$qrDataUri = $qrResult->getDataUri();
 ?>
 
 <!DOCTYPE html>
@@ -95,6 +129,9 @@ $conn->close();
         <hr>
         <div class="details">
             <img src="<?= !empty($user['profile_picture']) ? htmlspecialchars($user['profile_picture']) : './assets/images/user/avatar-2.jpg' ?>" alt="Profile Picture" class="w-100" id="profilePic" width="100" height="100">
+            <span style="text-align:right; float:right;">
+                <img src="<?= $qrDataUri ?>" alt="QR Code" width="120" height="120" style="margin-right:20px;">
+            </span>
             <p><strong>Student ID:</strong> <?php echo htmlspecialchars($payment['student_id']); ?></p>
             <p><strong>Student Name:</strong> <?php echo htmlspecialchars($user['name']); ?></p>
             <p><strong>Item:</strong> <?php echo htmlspecialchars($payment['item']); ?></p>

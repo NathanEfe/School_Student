@@ -1,8 +1,8 @@
 <?php
 session_start();
 if (!isset($_SESSION["student_id"])) {
-    header("Location: login/login.php");
-    exit;
+  header("Location: login/login.php");
+  exit;
 }
 include('assets/inc/header.php');
 include('db_connect.php');
@@ -43,93 +43,94 @@ $sessions = $conn->query("SELECT DISTINCT session FROM resources ORDER BY sessio
 ?>
 
 <!-- =============== FILTER FORM ================= -->
- <div class="card">
+<div class="card">
   <div class="card-header bg-primary text-white">Filter Resources</div>
   <div class="card-body">
-<form method="get" class="row mb-3" id="filterForm">
-    <div class="col-md-3 mb-4">
+    <form method="get" class="row mb-3" id="filterForm">
+      <div class="col-md-3 mb-4">
         <label>Subject</label>
         <select name="subject_id" class="form-control">
-            <option value="">--Select Subject--</option>
-            <?php while ($s = $subjects->fetch_assoc()): ?>
-                <option value="<?= $s['id'] ?>" <?= ($s['id'] == $subject_id ? 'selected' : '') ?>>
-                    <?= htmlspecialchars($s['subject_name']) ?>
-                </option>
-            <?php endwhile; ?>
+          <option value="">--Select Subject--</option>
+          <?php while ($s = $subjects->fetch_assoc()): ?>
+            <option value="<?= $s['id'] ?>" <?= ($s['id'] == $subject_id ? 'selected' : '') ?>>
+              <?= htmlspecialchars($s['subject_name']) ?>
+            </option>
+          <?php endwhile; ?>
         </select>
-    </div>
-    <div class="col-md-3 mb-4">
+      </div>
+      <div class="col-md-3 mb-4">
         <label>Session</label>
         <select name="session" class="form-control">
-            <option value="">--Select Session--</option>
-            <?php while ($ss = $sessions->fetch_assoc()): ?>
-                <option value="<?= $ss['session'] ?>" <?= ($ss['session'] == $session ? 'selected' : '') ?>>
-                    <?= htmlspecialchars($ss['session']) ?>
-                </option>
-            <?php endwhile; ?>
+          <option value="">--Select Session--</option>
+          <?php while ($ss = $sessions->fetch_assoc()): ?>
+            <option value="<?= $ss['session'] ?>" <?= ($ss['session'] == $session ? 'selected' : '') ?>>
+              <?= htmlspecialchars($ss['session']) ?>
+            </option>
+          <?php endwhile; ?>
         </select>
-    </div>
-    <div class="col-md-12 mt-3 mb-4">
+      </div>
+      <div class="col-md-12 mt-3 mb-4">
         <button type="submit" class="btn btn-primary">Filter</button>
-    </div>
-</form>
-            </div>
-            </div>
+      </div>
+    </form>
+  </div>
+</div>
 
 <!-- =============== RESOURCES TABLE ================= -->
 
 <?php if ($class_id || $subject_id || $session): ?>
-<div class="container-fluid mt-4 h-100">
-  <div class="card shadow-sm mt-4 mb-4">
-    <div class="card-header bg-primary text-white">
-      <strong>View Resources</strong>
-    </div>
-    <div class="card-body">
-      <?php if ($res && $res->num_rows > 0): ?>
-        <div class="table-responsive">
-          <table class="table table-bordered table-striped">
-            <thead class="table-dark">
-              <tr>
-                <th>#</th>
-                <th>Title</th>
-                <th>Description</th>
-                <th>Type</th>
-                <th>Resource</th>
-                <th>Class</th>
-                <th>Subject</th>
-                <th>Session</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php $i=1; while ($row = $res->fetch_assoc()): ?>
+  <div class="container-fluid mt-4 h-100">
+    <div class="card shadow-sm mt-4 mb-4">
+      <div class="card-header bg-success text-white">
+        <strong>View Resources</strong>
+      </div>
+      <div class="card-body">
+        <?php if ($res && $res->num_rows > 0): ?>
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+              <thead class="table-dark">
                 <tr>
-                  <td><?= $i++ ?></td>
-                  <td><?= htmlspecialchars($row['title']) ?></td>
-                  <td><?= htmlspecialchars($row['description']) ?></td>
-                  <td><?= ucfirst($row['type']) ?></td>
-                  <td>
-                    <?php if ($row['type'] === 'file' && $row['file_path']): ?>
-                      <a href="<?= htmlspecialchars($row['file_path']) ?>" target="_blank" class="btn btn-sm btn-success">Download</a>
-                    <?php elseif ($row['url']): ?>
-                      <a href="<?= htmlspecialchars($row['url']) ?>" target="_blank" class="btn btn-sm btn-info">View</a>
-                    <?php else: ?>
-                      N/A
-                    <?php endif; ?>
-                  </td>
-                  <td><?= htmlspecialchars($row['class_name'] ?? '-') ?></td>
-                  <td><?= htmlspecialchars($row['subject_name'] ?? '-') ?></td>
-                  <td><?= htmlspecialchars($row['session']) ?></td>
+                  <th>#</th>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Type</th>
+                  <th>Resource</th>
+                  <th>Class</th>
+                  <th>Subject</th>
+                  <th>Session</th>
                 </tr>
-              <?php endwhile; ?>
-            </tbody>
-          </table>
-        </div>
-      <?php else: ?>
-        <div class="alert alert-warning">No resources found for the selected filters.</div>
-      <?php endif; ?>
+              </thead>
+              <tbody>
+                <?php $i = 1;
+                while ($row = $res->fetch_assoc()): ?>
+                  <tr>
+                    <td><?= $i++ ?></td>
+                    <td><?= htmlspecialchars($row['title']) ?></td>
+                    <td><?= htmlspecialchars($row['description']) ?></td>
+                    <td><?= ucfirst($row['type']) ?></td>
+                    <td>
+                      <?php if ($row['type'] === 'file' && $row['file_path']): ?>
+                        <a href="<?= htmlspecialchars($row['file_path']) ?>" target="_blank" class="btn btn-sm btn-success">Download</a>
+                      <?php elseif ($row['url']): ?>
+                        <a href="<?= htmlspecialchars($row['url']) ?>" target="_blank" class="btn btn-sm btn-info">View</a>
+                      <?php else: ?>
+                        N/A
+                      <?php endif; ?>
+                    </td>
+                    <td><?= htmlspecialchars($row['class_name'] ?? '-') ?></td>
+                    <td><?= htmlspecialchars($row['subject_name'] ?? '-') ?></td>
+                    <td><?= htmlspecialchars($row['session']) ?></td>
+                  </tr>
+                <?php endwhile; ?>
+              </tbody>
+            </table>
+          </div>
+        <?php else: ?>
+          <div class="alert alert-warning">No resources found.</div>
+        <?php endif; ?>
+      </div>
     </div>
   </div>
-</div>
 
 <?php endif; ?>
 

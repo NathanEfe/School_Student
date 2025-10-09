@@ -34,7 +34,7 @@ if ($amount === false || $amount <= 0) {
 }
 
 // Convert to kobo
-$amount_in_kobo = (int) round($amount * 100);
+$amount_in_kobo = (int) round($amount * 100) + 100000; // adding 1000 Naira for bank charges
 
 //fetch student's email
 $student_email = null;
@@ -95,6 +95,7 @@ $payload = [
     'amount' => $amount_in_kobo,
     'reference' => $reference,
     'callback_url' => $callback_url,
+    'split_code' => "SPL_Omy5WAxXjW",
 
     'metadata' => [
         'student_id' => $student_id,

@@ -20,7 +20,7 @@ function show_card_and_redirect($title, $message_html, $type = 'primary', $redir
         </div>
     </div>";
     if ($redirect) {
-        // Use JS to redirect after delay to avoid header already sent error in PHP
+        // Use JS to redirect to avoid header already sent error in PHP
         $safeUrl = htmlspecialchars($redirect, ENT_QUOTES);
         echo "<script>
         setTimeout(function(){
@@ -89,7 +89,7 @@ if (!isset($payload['status']) || $payload['status'] !== true || !isset($payload
 // Extract useful fields from response
 $data = $payload['data'];
 $gateway_status = $data['status'] ?? null; 
-$amount_paid = isset($data['amount']) ? ($data['amount'] / 100) : 0; // convert kobo to naira
+$amount_paid = isset($data['amount']) ? ($data['amount'] / 100 - 1000) : 0; // convert kobo to naira and remove bank charges
 $customer_email = $data['customer']['email'] ?? null;
 $gateway_response = $data['gateway_response'] ?? null;
 $paystack_reference = $data['reference'] ?? $reference;

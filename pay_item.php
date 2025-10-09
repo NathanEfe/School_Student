@@ -144,6 +144,7 @@ if ($proceedToPayment):
                         <?php if (!empty($term)): ?>
                             <input type="hidden" name="term" value="<?= htmlspecialchars($term) ?>">
                         <?php endif; ?>
+                        <div class="alert alert-warning">Please note that an extra <span class="alert-link">charge of &#8358;1000 will be applied for bank charges</span></div>
                         <button type="submit" class="btn btn-success">Proceed to Payment</button>
                     </form>
                 <?php endif; ?>

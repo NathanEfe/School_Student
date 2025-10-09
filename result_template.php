@@ -1,25 +1,19 @@
 <?php
+include 'db_connect.php';
+// Fetch skills from DB
+$skills = [];
+$skillsRes = $conn->query("SELECT skill_name FROM skills ORDER BY id");
+while ($row = $skillsRes->fetch_assoc()) {
+    $skills[] = $row['skill_name'];
+}
 
-// Skills & behaviour (you can store ratings 5..1)
-$skills = ['Handwriting', 'Fluency', 'Games', 'Sports', 'Gymnastics', 'Drawing & Painting', 'Crafts', 'Musical Skills'];
-$behaviours = [
-  'Attendance at Class',
-  'Punctuality',
-  'Reliability',
-  'Neatness',
-  'Politeness',
-  'Honesty',
-  'Relationship with Staff',
-  'Relationship with other Students',
-  'Self Control',
-  'Spirit of Co-operation',
-  'Sense of Responsibility',
-  'Attentiveness',
-  'Initiative',
-  'Organisational Ability',
-  'Perseverance'
-];
-$skill_ratings = array_fill(0, count($skills), 0); // fill with actual values 5..1
+// Fetch behaviours from DB
+$behaviours = [];
+$behavioursRes = $conn->query("SELECT behaviour_name FROM behaviours ORDER BY id");
+while ($row = $behavioursRes->fetch_assoc()) {
+    $behaviours[] = $row['behaviour_name'];
+}
+$skill_ratings = array_fill(0, count($skills), 0);
 $behaviour_ratings = array_fill(0, count($behaviours), 0);
 
 session_start();
@@ -164,16 +158,42 @@ while ($row = $res->fetch_assoc()) {
 $resStmt->close();
 
 // Add teacher remark (Pass/Fail) only when All Terms is selected, based on average >= 40
-foreach ($subjects as $sub) {
-  if ($allTermsSelected) {
+// foreach ($subjects as $sub) {
+//   if ($allTermsSelected) {
+//     if (is_numeric($scores[$sub]['average'])) {
+//       $scores[$sub]['remark'] = $scores[$sub]['average'] >= 40 ? 'Pass' : 'Fail';
+//     } else {
+//       $scores[$sub]['remark'] = ''; // no data
+//     }
+//   }
+//   // For single-term we keep the DB grade already stored in remark above
+// }
+
+
+//Add teacher remark to show the Remark based on grade
+foreach($subjects as $sub){
+  if($allTermsSelected){
     if (is_numeric($scores[$sub]['average'])) {
-      $scores[$sub]['remark'] = $scores[$sub]['average'] >= 40 ? 'Pass' : 'Fail';
+      if ($scores[$sub]['average'] >= 80) {
+        $scores[$sub]['remark'] = "Distinction";
+      }
+      elseif($scores[$sub]['average'] >= 70) {
+        $scores[$sub]['remark'] = "Very Good";
+      } 
+      elseif ($scores[$sub]['average'] >= 60) {
+        $scores[$sub]['remark'] = "Good";
+      } 
+      elseif ($scores[$sub]['average'] >= 40) {
+        $scores[$sub]['remark'] = "Pass";
+      } 
+      elseif ($scores[$sub]['average'] < 40) {
+        $scores[$sub]['remark'] = "Fail";
+      }
+      }
     } else {
       $scores[$sub]['remark'] = ''; // no data
     }
   }
-  // For single-term we keep the DB grade already stored in remark above
-}
 
 // ----------------- Calculate per-subject position -----------------
 foreach ($subjects as $sub) {
@@ -380,7 +400,7 @@ $averageTotal = $subjectCount > 0 ? round($grandTotal / $subjectCount, 2) : 0;
   <div class="card">
     <div class="card-header bg-primary text-white p-4">
       <span>
-        Result for <?= htmlspecialchars($student['name']) ?>, Class: <?= htmlspecialchars($student['class_name']) ?>, <?= htmlspecialchars($session) ?> Session, Term: <?= ($allTermsSelected ? 'All Terms' : htmlspecialchars($term)) ?>
+        Result for <?= htmlspecialchars($student['name']) ?>, Class: <?= htmlspecialchars($student['class_name']) ?>, <?= htmlspecialchars($session) ?> Session, Term: <?= ($allTermsSelected ? 'All Terms' : htmlspecialchars($term) ." Term") ?>
       </span>
     </div>
     <div class="card-body">
@@ -547,12 +567,84 @@ $averageTotal = $subjectCount > 0 ? round($grandTotal / $subjectCount, 2) : 0;
         </div> <!-- sheet -->
       </div> <!-- table-responsive -->
 
-      <div class="bottom">
+<?php
+
+
+// ---------- Teacher summary & date ----------
+
+// Initialize
+$displaySummary = 'No teacher summary available.';
+$dateValue = '';
+
+// If All Terms selected -> use teacher_all_terms_remark (most recent non-empty)
+if ($allTermsSelected) {
+    $sql = "SELECT teacher_all_terms_remark AS remark,
+                   COALESCE(updated_at, created_at, NOW()) AS date_value
+            FROM results
+            WHERE student_id = ? 
+              AND session = ? 
+              AND COALESCE(teacher_all_terms_remark, '') <> ''
+            ORDER BY COALESCE(updated_at, created_at) DESC
+            LIMIT 1";
+    if ($stmt = $conn->prepare($sql)) {
+        $stmt->bind_param('ss', $student_id, $session);
+        $stmt->execute();
+        $res = $stmt->get_result();
+        if ($r = $res->fetch_assoc()) {
+            $displaySummary = trim($r['remark'] ?? '') ?: $displaySummary;
+            $dateValue = $r['date_value'] ?? '';
+        }
+        $stmt->close();
+    }
+}
+ else {
+    // Specific term selected -> use teacher_summary for that term
+    $termForSummary = $term;
+
+    $sql = "SELECT teacher_summary AS remark, updated_at
+            FROM results
+            WHERE student_id = ? AND session = ? AND term = ?
+            ORDER BY COALESCE(updated_at, created_at) DESC
+            LIMIT 1";
+    if ($stmt = $conn->prepare($sql)) {
+        $stmt->bind_param('sss', $student_id, $session, $termForSummary);
+        $stmt->execute();
+        $res = $stmt->get_result();
+        if ($r = $res->fetch_assoc()) {
+            $displaySummary = trim($r['remark'] ?? '') ?: $displaySummary;
+            $dateValue = $r['updated_at'] ?? $r['created_at'] ?? '';
+        }
+        $stmt->close();
+    }
+}
+
+// Format date for display (12-hour format): e.g. 3 Oct, 2025 12:40 AM
+if (!empty($dateValue)) {
+    $dateValue = date('j M, Y', strtotime($dateValue));
+}
+?>
+
+      <div class="meta-row w-100 justify-content-end">
         <div>
-          <div><strong>Grand Total: <?= htmlspecialchars($grandTotal) ?></strong></div>
-          <div><strong>Average: <?= htmlspecialchars($averageTotal) ?></strong></div>
+          <div><strong>Grand Total: <span class="value"><?= htmlspecialchars($grandTotal) ?></span></strong></div>
+          <div><strong>Average: <span class="value"><?= htmlspecialchars($averageTotal) ?></span></strong></div>
         </div>
       </div>
+    <div class="form-teacher mt-4 meta-row">
+          <div>FORM TEACHER SUMMARY</div>
+              <div class="value"><?php echo (htmlspecialchars($displaySummary)) ?></div>
+          <div>Date</div>
+              <div class="value"><?php echo (htmlspecialchars($dateValue)); ?></div>
+    </div>
+    <div class="principal mt-4 meta-row">
+          <div>PRINCIPAL'S REMARKS</div>
+              <div class="value"></div>
+    </div>
+        <div class="meta-row">
+          <div>DATE</div>
+              <div class="value"></div>
+        </div>
+    </div>
     </div>
   </div>
 </body>

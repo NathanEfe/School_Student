@@ -73,10 +73,11 @@ $terms    = $conn->query("SELECT DISTINCT term FROM results WHERE student_id='$s
   </div>
 </div>
 
+<?php $allTermsSelected = $term === '' || in_array(strtolower($term), ['all', 'all terms']); ?>
 <!-- Results Table -->
 <?php if($session || $term): ?>
 <div class="card mt-4">
-  <div class="card-header bg-primary text-white">My Results</div>
+  <div class="card-header bg-success text-white">Results For <?= htmlspecialchars($session) ?> Session,  Term: <?= ($allTermsSelected ? 'All Terms' : htmlspecialchars($term) . " Term")?></div>
   <div class="card-body">
     <?php if ($res->num_rows > 0): ?>
         <form action="result_template.php" method="post">

@@ -10,13 +10,30 @@ include 'db_connect.php';
 
 $student_id = $_SESSION['student_id'];
 
+// Pagination setup
+$perPage = 1; 
+$page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int)$_GET['page'] : 1;
+$offset = ($page - 1) * $perPage;
+
+// Get total count
+$countStmt = $conn->prepare("SELECT COUNT(*) FROM student_payments WHERE student_id = ?");
+$countStmt->bind_param("s", $student_id);
+$countStmt->execute();
+$countStmt->bind_result($totalPayments);
+$countStmt->fetch();
+$countStmt->close();
+
+$totalPages = ceil($totalPayments / $perPage);
+
+// Fetch paginated results
 $stmt = $conn->prepare("
     SELECT id, item, reference, amount, session, term, status, created_at
     FROM student_payments
     WHERE student_id = ?
     ORDER BY created_at DESC
+    LIMIT ? OFFSET ?
 ");
-$stmt->bind_param("s", $student_id);
+$stmt->bind_param("sii", $student_id, $perPage, $offset);
 $stmt->execute();
 $result = $stmt->get_result();
 ?>
@@ -24,14 +41,17 @@ $result = $stmt->get_result();
 <style>
 .card.payment-card { border-radius: 8px; }
 </style>
+<link rel="stylesheet" href="pagination.css">
 
 <div class="container">
     <h3 class="mb-4">Payment History</h3>
 
     <div class="row g-3">
         <?php if ($result->num_rows === 0): ?>
-            <div class="col-12">
-                <div class="alert alert-info">No payments found.</div>
+            <div class="card">
+                <div class="card-body flex-column rounded">
+                  <div class="alert alert-info">No payments found.</div>
+                </div>
             </div>
         <?php else: ?>
             <?php while ($row = $result->fetch_assoc()): 
@@ -39,7 +59,7 @@ $result = $stmt->get_result();
                 $badgeClass = 'bg-secondary';
                 if ($status === 'success' || $status === 'paid') $badgeClass = 'bg-success';
                 elseif ($status === 'pending') $badgeClass = 'bg-warning text-dark';
-                elseif ($status === 'failed' || $status === 'error') $badgeClass = 'bg-danger';
+                elseif ($status === 'failed' || $status === 'error') $badgeClass = 'bg-danger text-white';
 
                 $amount = number_format((float)($row['amount'] ?? 0), 2);
                 $created = !empty($row['created_at']) 
@@ -68,6 +88,25 @@ $result = $stmt->get_result();
             <?php endwhile; ?>
         <?php endif; ?>
     </div>
+
+<!-- Pagination -->
+<?php if ($totalPages > 1): ?>
+<nav aria-label="Payment history pagination">
+  <ul class="pagination justify-content-center mt-4">
+    <li class="page-item<?= $page <= 1 ? ' disabled' : '' ?>">
+      <a class="page-link" href="?page=<?= $page - 1 ?>" tabindex="-1">Previous</a>
+    </li>
+    <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+      <li class="page-item<?= $i == $page ? ' active' : '' ?>">
+        <a class="page-link" href="?page=<?= $i ?>"><?= $i ?></a>
+      </li>
+    <?php endfor; ?>
+    <li class="page-item<?= $page >= $totalPages ? ' disabled' : '' ?>">
+      <a class="page-link" href="?page=<?= $page + 1 ?>">Next</a>
+    </li>
+  </ul>
+</nav>
+<?php endif; ?>
 </div>
 
 <?php
